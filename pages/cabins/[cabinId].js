@@ -1,9 +1,26 @@
-import { useRouter } from "next/router";
+import { getCabin } from "@/lib/data-service";
+import Head from "next/head";
+import CabinView from "@/components/CabinView";
+// Dynamically generated
+export async function getServerSideProps({ params }) {
+  const cabin = await getCabin(params.cabinId);
+  return {
+    props: { cabin },
+  };
+}
 
-function Cabin() {
-  // useRouter is a Next.js Pages Router hook that gives your component access to the current route and navigation methods.
-  const router = useRouter();
-  return <div>Cabin # {router.query.cabinId}</div>;
+function Cabin({ cabin }) {
+  return (
+    <>
+      <Head>
+        <title>Cabin #{cabin.name} </title>
+      </Head>
+      ;
+      <div className="mx-auto mt-5">
+        <CabinView cabin={cabin} />
+      </div>
+    </>
+  );
 }
 
 export default Cabin;
