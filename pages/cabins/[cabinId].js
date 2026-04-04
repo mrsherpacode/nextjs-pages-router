@@ -15,7 +15,6 @@ function Cabin({ cabin }) {
       <Head>
         <title>Cabin #{cabin.name} </title>
       </Head>
-      ;
       <div className="mx-auto mt-5">
         <CabinView cabin={cabin} />
       </div>

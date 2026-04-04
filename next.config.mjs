@@ -2,6 +2,16 @@
 const nextConfig = {
   reactStrictMode: true,
   images: {
+    localPatterns: [
+      {
+        pathname: "/static/media/**",
+        search: "",
+      },
+      {
+        pathname: "/**",
+        search: "",
+      },
+    ],
     remotePatterns: [
       {
         protocol: "https",
